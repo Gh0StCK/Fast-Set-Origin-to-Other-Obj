@@ -7,4 +7,14 @@ The addon allows you to move the center of all selected objects to the center of
 
 Creates in the FastTools in the N-panel, a new item for interaction.
 
-Version Blender 3.4.1
+The target is the world-space origin of the active object, including its parent transform.
+
+## Installation from source (1.0.1)
+
+Use Blender 4.2.0 or newer for the extension package. From the repository root, build the ZIP with `blender --command extension build`. The archive must contain `blender_manifest.toml` and `__init__.py` at its root. Choose **Install from Disk** in Blender's preferences. Disable the legacy copy before enabling the extension.
+
+The previous Blender 3.4.1 minimum applies to the legacy add-on format.
+
+## License
+
+[GNU GPL v3.0 or later](https://www.gnu.org/licenses/gpl-3.0.html) (`GPL-3.0-or-later`).

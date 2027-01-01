@@ -1,7 +1,9 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+
 bl_info = {
     "name": "Fast Set Origin to Other Obj",
     "author": "Stanislav Kolesnikov",
-    "version": (1, 0, 0),
+    "version": (1, 0, 1),
     "blender": (3, 4, 1),
     "location": "View 3D > Sidebar > FastTools",
     "description": "Allows you to quickly set the Origin of selected objects to the position of the Origin of the active object.",
@@ -15,9 +17,13 @@ import bpy
 from bpy.types import Panel, Operator
 
 def my_button_function(self, context):
+    active = context.active_object
+    if active is None or not active.select_get():
+        self.report({'WARNING'}, "Select an active object first")
+        return {'CANCELLED'}
     bpy.ops.object.mode_set(mode='OBJECT')
-    context.scene.cursor.location = context.active_object.location
-    bpy.ops.object.origin_set(type='ORIGIN_CURSOR', center='MEDIAN')
+    context.scene.cursor.location = active.matrix_world.translation.copy()
+    return bpy.ops.object.origin_set(type='ORIGIN_CURSOR', center='MEDIAN')
 
 class FSO_OO_MyPanel(Panel):
     bl_label = "Set Origin to Other Obj"
@@ -35,9 +41,10 @@ class FSO_OO_MyButton(Operator):
     bl_idname = "object.set_oprigin_to_other_obj_button"
     bl_label = "Set Origin to Other Obj"
 
+    bl_options = {'REGISTER', 'UNDO'}
+
     def execute(self, context):
-        my_button_function(self, context)
-        return {'FINISHED'}
+        return my_button_function(self, context)
     
 classes = [
     FSO_OO_MyPanel,
